@@ -61,3 +61,6 @@ jobs:
           curl -s -X POST "${{ secrets.DISCORD_CICD_WEBHOOK }}" \
             -H "Content-Type: application/json" \
             -d "{\"content\": \"**Auto Tag failed** on \`mc-tooling-agentfiles\`\nBranch: \`${{ github.ref_name }}\`\nCommit: \`${{ github.sha }}\`\nRun: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}\"}"
+          curl -s -X POST "https://api.telegram.org/bot${{ secrets.TELEGRAM_ALERTS_BOT_TOKEN }}/sendMessage" \
+            -H "Content-Type: application/json" \
+            -d "{\"chat_id\": \"${{ secrets.TELEGRAM_CI_CHAT_ID }}\", \"parse_mode\": \"HTML\", \"disable_web_page_preview\": true, \"text\": \"<b>Auto Tag failed</b> on <code>mc-tooling-agentfiles</code>\nBranch: <code>${{ github.ref_name }}</code>\nCommit: <code>${{ github.sha }}</code>\nRun: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}\"}" || true
